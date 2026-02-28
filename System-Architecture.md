@@ -6,89 +6,125 @@ Comprehensive technical documentation of your enhanced zsh configuration system 
 
 Your zsh configuration system implements a **multi-layered, modular architecture** that separates concerns while maintaining fast startup times and easy maintenance. The system follows the **Repository Pattern** with **Dependency Injection** principles.
 
-## 🔄 **High-Level System Architecture**
+## 🔄 **High-Level System Architecture (2025)**
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                           USER INTERFACE LAYER                              │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  Terminal/ZSH Shell  │  Cursor IDE  │  Jupyter Notebooks  │  Scripts     │
+│  Terminal/ZSH Shell  │  PyCharm/DataSpell  │  Jupyter Notebooks  │  Scripts │
 └─────────────────────────────────────────────────────────────────────────────┘
                                     │
                                     ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                        CONFIGURATION ORCHESTRATION LAYER                   │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  ~/.zshrc (symlink)  │  ~/.dotfiles/homedir/.zshrc  │  Module Loader  │
+│  ~/.zshrc (symlink)  │  ~/.config/zsh/zshrc  │  Module Loader + Security  │
 └─────────────────────────────────────────────────────────────────────────────┘
                                     │
                                     ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                           MODULE MANAGEMENT LAYER                          │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  Core Modules  │  Feature Modules  │  System Modules  │  Bash Compatibility │
+│  Core Modules  │  Feature Modules  │  Security Layer  │  Credential System │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           SECURITY & TESTING LAYER (NEW)                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  Hostile Testing  │  Credential Mgmt  │  Security Gates  │  Error Recovery │
 └─────────────────────────────────────────────────────────────────────────────┘
                                     │
                                     ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                           REPOSITORY LAYER                                 │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  Config Repo  │  Backup Repo  │  Main Dotfiles  │  Wiki Docs      │  Bash Install │
+│  Config Repo  │  Backup Repo  │  1Password/Keychain  │  Wiki Docs  │  CI/CD │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## 🧩 **Detailed Module Architecture**
+## 🧩 **Detailed Module Architecture (2025)**
 
-### **Module Loading Strategy & Dependencies**
+### **Current Production Module Architecture**
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                              MODULE LOADER                                 │
-│                           (zshrc orchestrator)                            │
+│                           ZSHRC ORCHESTRATOR                               │
+│                    (Security-first module loading)                         │
 └─────────────────────────────────────────────────────────────────────────────┘
                                     │
-                    ┌───────────────┼───────────────┐
-                    │               │               │
-                    ▼               ▼               ▼
-        ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
-        │   CORE LAYER    │ │  FEATURE LAYER  │ │  SYSTEM LAYER   │
-        │  (Always Load)  │ │(Conditional)    │ │  (Optional)     │
-        └─────────────────┘ └─────────────────┘ └─────────────────┘
-                    │               │               │
-        ┌───────────┴───────────────┼───────────────┴───────────┐
-        │                           │                           │
-        ▼                           ▼                           ▼
-┌─────────────┐         ┌─────────────────────┐         ┌─────────────┐
-│ core.zsh    │         │ spark.zsh           │         │ backup-     │
-│             │         │ hadoop.zsh          │         │ system.zsh  │
-│ Dependencies│         │ docker.zsh          │         │ auto-       │
-│ - None      │         │ notebooks.zsh       │         │ setup.zsh   │
-└─────────────┘         │                     │         │             │
-                        │ Dependencies        │         │ Dependencies│
-                        │ - Java 17+         │         │ - Git       │
-                        │ - Spark 3.5.3      │         │ - Core      │
-                        │ - Hadoop 3.3.6     │         │ - Backup    │
-                        │ - Python 3.8+      │         │   system    │
-                        │ - Scala 2.12/3.3   │         └─────────────┘
+                ┌───────────────────┼───────────────────┐
+                │                   │                   │
+                ▼                   ▼                   ▼
+    ┌─────────────────┐   ┌─────────────────┐   ┌─────────────────┐
+    │   PRIMARY       │   │   CONFIG        │   │   SECURITY      │
+    │   MODULES       │   │   LAYER         │   │   LAYER         │
+    │ (Auto-loaded)   │   │ (System)        │   │ (Validation)    │
+    └─────────────────┘   └─────────────────┘   └─────────────────┘
+                │                   │                   │
+        ┌───────┼───────┐          │          ┌────────┼────────┐
+        │       │       │          │          │        │        │
+        ▼       ▼       ▼          ▼          ▼        ▼        ▼
+┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐
+│ utils   │ │ python  │ │ docker  │ │ creds   │ │ hostile │ │ vulner  │ │ product │
+│ .module │ │ .module │ │ .module │ │ .zsh    │ │ testing │ │ scan    │ │ gates   │
+│ .zsh    │ │ .zsh    │ │ .zsh    │ │         │ │         │ │         │ │         │
+│         │ │         │ │         │ │         │ │         │ │         │ │         │
+│ backup  │ │ pyenv   │ │ docker  │ │ 1Pass   │ │ inject  │ │ info    │ │ 100%    │
+│ system  │ │ uv      │ │ compose │ │ keychain│ │ attacks │ │ disclo  │ │ tests   │
+│ pushmain│ │ venvs   │ │ networks│ │ environ │ │ resource│ │ access  │ │ hostile │
+│         │ │         │ │         │ │ vars    │ │ stress  │ │ control │ │ ready   │
+└─────────┘ └─────────┘ └─────────┘ └─────────┘ └─────────┘ └─────────┘ └─────────┘
+
+┌─────────────────┐   ┌─────────────────┐   ┌─────────────────┐   ┌─────────────────┐
+│ database.module │   │ spark.module    │   │ jetbrains       │   │ javascript      │
+│ .zsh            │   │ .zsh            │   │ .module.zsh     │   │ .module.zsh     │
+│                 │   │                 │   │                 │   │                 │
+│ PostgreSQL      │   │ Apache Spark    │   │ PyCharm         │   │ Node.js         │
+│ credentials     │   │ Hadoop HDFS     │   │ DataSpell       │   │ npm/yarn        │
+│ connections     │   │ cluster mgmt    │   │ IntelliJ        │   │ web dev tools   │
+│                 │   │                 │   │                 │   │                 │
+└─────────────────┘   └─────────────────┘   └─────────────────┘   └─────────────────┘
+```
+
+### **Security-First Loading Protocol**
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         MODULE LOADING SEQUENCE                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+                        ┌─────────────────────┐
+                        │  1. PRE-VALIDATION  │◄─── Input sanitization
+                        │     - Hostile env   │     Path validation
+                        │     - Variable      │     Injection prevention
+                        │       collision     │
                         └─────────────────────┘
                                     │
                                     ▼
                         ┌─────────────────────┐
-                        │  BASH COMPATIBILITY │
-                        │                     │
-                        │  bash-              │
-                        │  compatibility.zsh  │
-                        │  install-for-       │
-                        │  bash.sh            │
-                        │  quick-install-     │
-                        │  bash.sh            │
-                        │                     │
-                        │ Dependencies        │
-                        │ - Cross-shell       │
-                        │   functions         │
-                        │ - SDKMAN            │
-                        │ - Installation      │
-                        │   scripts           │
+                        │  2. CORE LOADING    │◄─── Essential modules
+                        │     - utils         │     Collision protection
+                        │     - credentials   │     Error recovery
+                        │     - environment   │
+                        └─────────────────────┘
+                                    │
+                                    ▼
+                        ┌─────────────────────┐
+                        │  3. FEATURE LOADING │◄─── On-demand modules
+                        │     - python        │     Graceful degradation
+                        │     - docker        │     Dependency checking
+                        │     - database      │
+                        └─────────────────────┘
+                                    │
+                                    ▼
+                        ┌─────────────────────┐
+                        │  4. POST-VALIDATION │◄─── Function availability
+                        │     - Hostile tests │     Security verification
+                        │     - Integration   │     Performance check
+                        │       verification  │
                         └─────────────────────┘
 ```
 
@@ -218,17 +254,17 @@ sequenceDiagram
 
 ### **Module Loading Priority Matrix**
 
-| Priority | Module | Load Condition | Dependencies | Startup Time |
-|----------|--------|----------------|--------------|--------------|
-| **P0** | `core.zsh` | Always | None | ~5ms |
-| **P0** | `environment.zsh` | Always | None | ~3ms |
-| **P0** | `utilities.zsh` | Always | None | ~8ms |
-| **P1** | `spark.zsh` | If Spark available | Java, Spark | ~15ms |
-| **P1** | `hadoop.zsh` | If Hadoop available | Java, Hadoop | ~12ms |
-| **P1** | `docker.zsh` | If Docker available | Docker CLI | ~5ms |
-| **P2** | `notebooks.zsh` | If Jupyter available | Python, Jupyter | ~10ms |
-| **P3** | `backup-system.zsh` | Manual activation | Git | ~3ms |
-| **P3** | `auto-setup.zsh` | Manual activation | Core modules | ~5ms |
+| Priority | Module | Load Condition | Dependencies | Context |
+|----------|--------|----------------|--------------|----------|
+| **P0** | `core.zsh` | Always | None | All |
+| **P0** | `environment.zsh` | Always | None | All |
+| **P0** | `utilities.zsh` | Always | None | All |
+| **P1** | `spark.zsh` | If Spark available | Java, Spark | Development |
+| **P1** | `hadoop.zsh` | If Hadoop available | Java, Hadoop | Development |
+| **P1** | `docker.zsh` | If Docker available | Docker CLI | Development |
+| **P2** | `notebooks.zsh` | If Jupyter available | Python, Jupyter | Development |
+| **P3** | `backup-system.zsh` | Manual activation | Git | All |
+| **P3** | `auto-setup.zsh` | Manual activation | Core modules | All |
 
 ## 📊 **Function Architecture & Dependencies**
 
@@ -420,12 +456,12 @@ graph LR
 
 ### **Startup Performance Metrics**
 
-| Component | Baseline | Optimized | Improvement | Notes |
-|-----------|----------|-----------|-------------|-------|
-| **Core modules** | 25ms | 16ms | 36% | Lazy loading |
-| **Feature modules** | 45ms | 28ms | 38% | Conditional loading |
-| **System modules** | 15ms | 8ms | 47% | Manual activation |
-| **Total startup** | 85ms | 52ms | 39% | Overall improvement |
+| Component | Context | Performance | Notes |
+|-----------|---------|-------------|-------|
+| **Core modules** | All contexts | Fast loading | Essential modules |
+| **Feature modules** | Development | Context-dependent | Conditional loading |
+| **System modules** | Heavy mode | Manual activation | Full functionality |
+| **Total startup** | Varies | Context-optimized | Environment-aware |
 
 ### **Memory Usage Profile**
 
@@ -588,4 +624,4 @@ graph LR
 
 **Architecture designed for maintainability, performance, extensibility, and enterprise-grade reliability!** 🚀
 
-**Next**: Read about [macOS Integration](macOS-Integration) or [Spark & Big Data](Spark-Big-Data) features.
+**Next**: Read about [macOS Integration](Module-System-Diagnostics) or [Spark & Big Data](Module-Spark) features.

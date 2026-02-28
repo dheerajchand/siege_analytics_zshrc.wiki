@@ -10,10 +10,38 @@ Welcome to the comprehensive documentation for your enhanced zsh configuration s
 - **Interactive navigation** and search functionality
 - **Siege Analytics branding** with custom styling
 
+### **📘 [Shell Operations Guide](Shell-Operations-Guide)**
+- End-to-end shell usage and workflows
+- Localization and host override model
+- Complete public function index by module
+
+### **🧱 [Coding Standards](Coding-Standards)**
+- Zsh coding conventions and patterns
+- Hardcoding avoidance and configuration layering
+- Testing and review checklist for maintainable modules
+
 ### **🚀 [Quick Start Guide](Quick-Start)**
 - Installation and setup
 - First-time configuration
 - Essential commands
+
+### **🧭 [New User Onboarding](New-User-Onboarding)**
+- First 30-minute setup path
+- Profile, secrets, Python, Spark/Hadoop validation
+- Safe baseline for new machines/users
+
+### **🛠️ [How-To Recipes](How-To-Recipes)**
+- Common operational tasks
+- Quick fixes and recovery playbooks
+- Command-first snippets for daily use
+
+### **🎯 [Idiot-Proof Guide](../IDIOT_LEVEL_GUIDE.md)**
+- **Complete beginner-friendly setup guide**
+- **Step-by-step instructions** for all skill levels
+- **Multiple setup options** (simple, power user, bash)
+- **Troubleshooting guide** with common solutions
+- **Environment variable setup** and management
+- **Quick reference card** with essential commands
 
 ### **🏗️ [System Architecture](System-Architecture)**
 - Modular design overview
@@ -24,38 +52,47 @@ Welcome to the comprehensive documentation for your enhanced zsh configuration s
 - Cross-shell compatibility layer
 - Platform-specific adaptations
 - Function translation between zsh and bash
-- Installation scripts for both shells
+- Bash bridge wrappers (`bash-bridge.sh`) for zsh-native functions
 
-### **⚡ [Spark & Big Data](Spark-Big-Data)**
+### **⚡ [Spark + Hadoop + Zeppelin](Module-Spark)**
 - Spark shell management
 - Hadoop integration
-- Jupyter notebook setup
+- Jar matrix and compatibility checks
 
-### **🐍 [Python Environment](Python-Environment)**
+### **🧩 [Functions & Dependencies](Functions-Dependencies)**
+- Detailed function reference
+- Jar matrix resolution
+- Spark/Hadoop safety flags
+
+### **🐍 [Python Environment](Module-Python)**
 - Pyenv and UV management
 - Virtual environment setup
 - Project management
 
-### **🛠️ [macOS Integration](macOS-Integration)**
-- System configuration
-- Cursor IDE integration
-- Finder and keyboard optimizations
+### **🛠️ [System Diagnostics](Module-System-Diagnostics)**
+- macOS/Linux diagnostics
+- iCloud and Dropbox helpers
+- Data platform checks
 
-### **💾 [Backup & Recovery](Backup-Recovery)**
+### **💾 [Backup & Recovery](Module-Backup)**
 - Configuration backup system
 - Restore procedures
 - Version management
 
-### **🔧 [Advanced Features](Advanced-Features)**
-- Custom functions
-- Performance optimization
-- Troubleshooting
+### **🔧 [Settings + Secrets](Module-Settings)**
+- Shared/OS/machine variable layering
+- Alias/path customization
+- Host-aware local overrides
 
 ### **🧪 [Testing Framework](Testing-Framework)**
 - Comprehensive unit testing for Zsh functions
 - pytest-like functionality for shell scripting
 - Test coverage and reporting
 - CI/CD integration
+
+### **📋 [Backlog](Backlog)**
+- Open and closed documentation/code follow-ups
+- Operational tracking for maintenance tasks
 
 ## 🎯 **What Makes This Special?**
 
@@ -69,10 +106,17 @@ Welcome to the comprehensive documentation for your enhanced zsh configuration s
 
 ```bash
 # Core functions
-zsh_help                    # Display comprehensive help
+help                        # Display comprehensive help
 zshconfig                   # Edit configuration directory
 zshreboot                   # Reload configuration
-backup_zsh_config          # Create configuration backup
+backup "message"            # Commit + push current branch
+secrets_profiles            # List profiles and colors
+secrets_bootstrap_from_1p   # Pull secrets files from 1Password
+screen_ensure_pyenv         # Ensure pyenv init for screen shells
+
+# Profiles & PT host mapping
+# ZSH_ENV_PROFILE=dev
+# PT_ENV_HOSTNAME=cyberpower
 
 # macOS management
 toggle_hidden_files         # Toggle Finder hidden files
@@ -80,8 +124,8 @@ toggle_key_repeat          # Toggle key repeat behavior
 
 # Spark management
 pyspark_shell              # Python shell with dependencies
-spark_shell_scala          # Scala shell with optimization
-smart_spark_shell          # Intelligent shell selection
+spark_shell                # Scala shell with optimization
+smart_spark_submit job.py  # Intelligent submit wrapper
 
 # Python management
 setup_pyenv                # Initialize pyenv
@@ -103,20 +147,20 @@ zsh run-tests.zsh --coverage # Run tests with coverage
 
 ## 🔗 **Repository Links**
 
-- **Main Config**: [~/.config/zsh](https://github.com/dheerajchand/spark_ready_zshrc)
+- **Main Config**: [~/.config/zsh](https://github.com/dheerajchand/siege_analytics_zshrc)
 - **Backup System**: [zshrc_backups](https://github.com/dheerajchand/zshrc_backups)
 - **Main Dotfiles**: [~/.dotfiles](https://github.com/dheerajchand/dotfiles)
 
 ## 📖 **Getting Started**
 
-1. **Read the [Quick Start Guide](Quick-Start)** for immediate setup
+1. **Read the [Shell Operations Guide](Shell-Operations-Guide)** for complete workflows
 2. **Explore [System Architecture](System-Architecture)** to understand the design
-3. **Check [macOS Integration](macOS-Integration)** for system optimization
-4. **Review [Backup & Recovery](Backup-Recovery)** for safety
+3. **Read [Quick-Start](Quick-Start)** for rapid setup
+4. **Review [Module-Backup](Module-Backup)** for safety
 
 ---
 
 **Enhanced Zsh Configuration**: Modern, modular, and intelligent shell configuration for productive development! 🚀
 
-**Last Updated**: January 2025  
-**Version**: 2.1.0-optimized
+**Last Updated**: February 2026  
+**Version**: 2.2.0
