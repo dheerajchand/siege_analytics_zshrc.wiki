@@ -94,6 +94,10 @@ Welcome to the comprehensive documentation for your enhanced zsh configuration s
 - Open and closed documentation/code follow-ups
 - Operational tracking for maintenance tasks
 
+### **✅ [Adoption Tracker](Adoption-Tracker)**
+- Full-adoption checklist and progress status
+- Cross-links to Confluence implementation trackers
+
 ## 🎯 **What Makes This Special?**
 
 **Modular Architecture**: Fast, maintainable shell configuration split into logical modules  
